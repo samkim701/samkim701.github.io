@@ -106,14 +106,14 @@ body.on-home header:not(.solid) .menubtn{color:#fff;border-color:rgba(255,255,25
 .hero-scrim{
   position:absolute;inset:0;
   background:linear-gradient(97deg,
-    rgba(10,24,18,.93) 0%,
-    rgba(10,24,18,.88) 24%,
-    rgba(10,24,18,.70) 44%,
-    rgba(10,24,18,.34) 64%,
-    rgba(10,24,18,.14) 100%);
+    rgba(10,24,18,.94) 0%,
+    rgba(10,24,18,.91) 26%,
+    rgba(10,24,18,.82) 46%,
+    rgba(10,24,18,.46) 64%,
+    rgba(10,24,18,.16) 100%);
 }
 .hero-inner{position:relative;z-index:2;width:100%;padding-top:var(--navh)}
-.hero-copy{max-width:640px;color:#fff}
+.hero-copy{max-width:690px;color:#fff}
 .hero-eyebrow{
   font-size:.72rem;letter-spacing:.21em;text-transform:uppercase;font-weight:600;
   color:rgba(255,255,255,.82);margin-bottom:22px;
@@ -132,8 +132,8 @@ body.on-home header:not(.solid) .menubtn{color:#fff;border-color:rgba(255,255,25
   color:rgba(255,255,255,.9);margin-bottom:26px;
 }
 .hero-tag{
-  font-size:1.06rem;line-height:1.68;color:rgba(255,255,255,.93);
-  max-width:33em;border-left:2px solid rgba(255,255,255,.4);padding-left:20px;
+  font-size:.975rem;line-height:1.66;color:rgba(255,255,255,.93);
+  max-width:40em;border-left:2px solid rgba(255,255,255,.4);padding-left:20px;
 }
 .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .btn{
@@ -305,6 +305,42 @@ h4{font-size:.74rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mu
 }
 .pagenav a{font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--green);display:inline-flex;align-items:center;gap:8px}
 
+.leadq{
+  font-family:var(--serif);font-size:1.42rem;line-height:1.45;font-weight:400;
+  color:var(--green-deep);margin-bottom:20px;letter-spacing:-.008em;
+}
+.subhead{
+  font-family:var(--serif);font-size:1.42rem;font-weight:500;line-height:1.3;
+  letter-spacing:-.01em;color:var(--ink);margin:44px 0 14px;
+}
+.subhead:first-child{margin-top:0}
+.rtitle{
+  font-family:var(--serif);font-size:1.46rem;font-weight:600;line-height:1.32;
+  letter-spacing:-.012em;color:var(--ink);margin-bottom:16px;
+}
+.projcard{background:var(--paper-alt);border-radius:9px;padding:26px 28px;margin-top:22px}
+.projcard h4{color:var(--green);margin-bottom:10px}
+.projcard h5{
+  font-family:var(--serif);font-size:1.12rem;font-weight:600;line-height:1.38;
+  color:var(--ink);margin-bottom:10px;
+}
+.prevlist .rcard{margin-bottom:20px}
+.prevtitle{
+  font-family:var(--serif);font-size:1.16rem;font-weight:600;line-height:1.4;
+  color:var(--ink);margin-bottom:12px;
+}
+.pfig{margin:30px 0}
+.pfig img{
+  width:100%;border-radius:9px;
+  box-shadow:0 1px 2px rgba(22,38,30,.07),0 12px 30px -16px rgba(22,38,30,.26);
+}
+.pfig figcaption{
+  font-size:.79rem;color:var(--muted);margin-top:10px;
+  font-style:italic;line-height:1.55;
+}
+.pfig.narrow{max-width:330px}
+.photorow{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:30px 0}
+.photorow .pfig{margin:0}
 footer{background:var(--green-deep);color:#d6e2da;padding:42px 0;font-size:.86rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
@@ -341,21 +377,31 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){
   .wrap{padding:0 22px}
   .navbar{padding:0 22px}
-  .hero{min-height:94vh;min-height:94svh;align-items:flex-end}
-  .hero-bg{background-position:76% 14%}
-  .hero-scrim{background:linear-gradient(180deg,
-    rgba(10,24,18,.62) 0%,
-    rgba(10,24,18,.28) 22%,
-    rgba(10,24,18,.55) 42%,
-    rgba(10,24,18,.90) 62%,
-    rgba(10,24,18,.96) 100%)}
-  .hero-inner{padding-top:0;padding-bottom:44px}
-  .hero h1{font-size:clamp(2.6rem,13vw,3.6rem)}
+  .hero{min-height:auto;align-items:flex-start;background:#0a1812}
+  .hero-bg{
+    inset:0 0 auto 0;height:340px;
+    background-position:78% 20%;transform:none;
+  }
+  .hero-scrim{
+    inset:0 0 auto 0;height:340px;
+    background:linear-gradient(180deg,
+      rgba(10,24,18,.42) 0%,
+      rgba(10,24,18,.16) 30%,
+      rgba(10,24,18,.55) 68%,
+      rgba(10,24,18,.92) 88%,
+      #0a1812 100%);
+  }
+  .hero-inner{padding-top:calc(var(--navh) + 252px);padding-bottom:46px}
+  .hero h1{font-size:clamp(2.4rem,11.5vw,3.2rem)}
+  .hero-tag{font-size:.925rem;line-height:1.62;padding-left:15px}
+  .hero-eyebrow{margin-bottom:14px}
   .hero-tag{font-size:.98rem;padding-left:16px}
   .band{padding:58px 0}
   .phead{padding:46px 0 40px}
   .pbody{padding:48px 0 64px}
   .cardgrid{grid-template-columns:1fr}
+  .photorow{grid-template-columns:1fr;gap:26px}
+  .pfig.narrow{max-width:100%}
   .rcard{padding:26px 22px}
   .conflist li{grid-template-columns:1fr}
   .conf-right{text-align:left;margin-top:6px}
@@ -397,9 +443,14 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
           <h1>Jirapa Jaikham</h1>
           <div class="hero-role">Ph.D. Student in Plant Science</div>
           <div class="hero-inst">University of Maryland, College Park</div>
-          <p class="hero-tag">I study how plants grow back after gene editing. In a lot of important
-          crops that step still fails, and my work is about figuring out why, and what to do about
-          it.</p>
+          <p class="hero-tag">Recalling the photosynthesis mechanism and the molecular network in
+          plants has been something I’ve enjoyed studying in plant biology since my undergraduate
+          days. While completing my master’s degree, I learned about gene editing techniques that
+          allow us to modify the genome of plants in order to incorporate desired qualities. While
+          it’s understandable that some worry these technologies could lead to the extinction of
+          plant species, or even imagine we might turn into aliens if we consume those edited plants
+          (like what you see in the movies), scientists have shown that they are really quite useful
+          for breeding plants that will ensure our continued food security in the future!</p>
           <div class="hero-btns">
             <a href="#research" class="btn btn-light">See my research</a>
             <a href="assets/Jirapa_Jaikham_CV.pdf" class="btn btn-outline" target="_blank" rel="noopener">Download CV</a>
@@ -415,18 +466,17 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
       <div class="pitch-grid">
         <div>
           <h2>What I work on</h2>
-          <div class="pitch" style="margin-top:18px">
-            <p>CRISPR can edit almost any crop species now. The harder part is what comes after.
-            To get a whole plant back from an edited cell, you still depend on tissue culture
-            protocols that work for one genotype but not the next, take a lot of hands-on time, and
-            often fail without a clear reason. In many crops it is this step, not the editing, that
-            holds everything up.</p>
-            <p>I work on that problem in <strong>sorghum</strong>. Morphogenic genes like
-            <em>BBM</em> and <em>WUS</em> can improve regeneration, but no single one of them works
-            in every genotype. So instead of testing genes one at a time, I am building a library of
-            <strong>gene pairs</strong> and screening them together to find the combinations that
-            work where single genes do not. If the approach holds up in sorghum, it should carry
-            over to other crops that are difficult to regenerate.</p>
+          <div class="pitch" style="margin-top:20px">
+            <p class="leadq">What if we could make genome editing accessible to crops that are
+            currently difficult to genetically transform?</p>
+            <p>CRISPR technologies have made targeted genetic modifications more accessible, but the
+            regeneration of an entire plant from an edited cell remains a major bottleneck. My
+            research explores how morphogenic genes can help overcome this by unlocking the
+            regenerative potential of ordinary cells from plants.</p>
+            <p>I use sorghum as a model system to study the effect of individual morphogenic genes
+            and their combinations on plant regeneration. My long-term goal is to create new
+            biotechnological tools that will improve the efficiency, availability, and
+            sustainability of crop genetic improvement.</p>
           </div>
         </div>
         <div class="facts">
@@ -508,35 +558,93 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
     <div class="wrap">
       <div class="aboutgrid">
         <div class="prose">
-          <p>I studied Biology at <strong>Chiang Mai University</strong> in northern Thailand.
-          My first research project there was cytogenetic work: counting and measuring chromosomes
-          in two frog species to work out how they are related. It was slow, careful bench work, and
-          it is where I learned that good questions usually come from paying attention to small
-          details.</p>
+          <h2 class="subhead">My journey into plant science</h2>
 
-          <p>After that I went to <strong>Michigan State University</strong> for a master's in
-          Horticulture with Prof. Guo-Qing Song. I worked on the genetics of flowering in blueberry,
-          and at the same time spent a lot of hours in tissue culture, propagating
-          <em>Echinacea</em> for a commercial partner and transforming it in the lab. Doing both at
-          once showed me the same problem from two sides. You can learn a great deal about which
-          genes matter and still not be able to grow the plant you need in order to test them.</p>
+          <p>My fascination with biology began in high school. I used to spend almost every week in
+          a coffee shop reading biology books simply because I enjoyed learning about living
+          organisms. That curiosity led me to pursue my undergraduate degree in biology at Chiang
+          Mai University, one of Thailand's leading universities.</p>
 
-          <p>That is what I came to <strong>the University of Maryland</strong> to work on. In
-          Prof. Yiping Qi's lab I am building tools to make regeneration more reliable, so that gene
-          editing is not limited to the few genotypes that happen to do well in culture.</p>
+          <p>Back then, I never imagined that I would become a plant scientist. As an undergraduate,
+          I explored several areas of biology, including genetics, plant biology, animal biology,
+          and ecology. Genetics captured my interest the most because I was fascinated by how genes
+          work and shape the characteristics of living organisms. This interest led me to my
+          undergraduate research in cytogenetics, where I counted and measured chromosomes in two
+          frog species to investigate their evolutionary relationships.</p>
 
-          <p>Outside the lab I spend a fair amount of time organizing things for other graduate
-          students: seminars, socials, and symposium logistics. The people around me have made a
-          real difference to my own work, and that kind of community only exists if someone keeps
-          putting it together.</p>
+          <p>My perspective changed during the final semester of my junior year when I took a course
+          in plant growth and development. Through this course, I discovered the fascinating world
+          of plant genetics and had the opportunity to visit agricultural research farms. I became
+          interested in how our understanding of plant biology could be applied to improve plants,
+          whether for their ornamental value or desirable agricultural traits. I even began dreaming
+          of having my own commercial farm someday!</p>
 
-          <h4 style="margin-top:44px">Fellowships &amp; awards</h4>
-          <ul class="awards">
-            <li><span>John L. Arend Excellence in Horticulture Award<br><span class="sub">Michigan State University</span></span><span class="yr">2025</span></li>
-            <li><span>Victor Ray Gardner Scholarship<br><span class="sub">Michigan State University</span></span><span class="yr">2025</span></li>
-            <li><span>Graduate Office Fellowship<br><span class="sub">Michigan State University</span></span><span class="yr">2023</span></li>
-            <li><span>Academic Excellence Award · First-Class Honors<br><span class="sub">Chiang Mai University</span></span><span class="yr">2021–22</span></li>
-          </ul>
+          <h2 class="subhead">Discovering plant biotechnology</h2>
+
+          <p>Driven by this newfound interest, I decided to pursue graduate studies in plant
+          breeding, despite having little experience in the field at the time. I was fortunate to
+          join the Plant Breeding, Genetics, and Biotechnology program at Michigan State University
+          for my master's degree.</p>
+
+          <p>During my time at Michigan State, I discovered that plant breeding was much broader
+          than I had initially imagined, ranging from conventional breeding approaches to advanced
+          molecular and biotechnology tools.</p>
+
+          <p>Under the mentorship of Prof. Guo-Qing Song, I investigated the genetics of flowering
+          in blueberry. I also spent countless hours in the tissue culture laboratory, working on
+          the micropropagation of <em>Echinacea</em> for a commercial partner and exploring its
+          genetic transformation.</p>
+
+          <figure class="pfig">
+            <img src="assets/ms-defense.jpg" alt="Jirapa Jaikham presenting slides during her master's thesis defense">
+            <figcaption>Defending my master's thesis on the function of <em>VcTFL1</em> and
+            <em>VcFD</em> in blueberry, at Michigan State University.</figcaption>
+          </figure>
+
+          <p>These experiences sparked my passion for plant genome editing. I became particularly
+          interested in how emerging biotechnology tools could accelerate crop improvement and help
+          address future challenges in global food security.</p>
+
+          <p>Beyond the science itself, I also hope to communicate the potential of genome editing
+          to people outside the scientific community. Genetic engineering does not have to be as
+          intimidating as it is sometimes portrayed in science fiction. I believe that making
+          science more accessible is an important step toward helping people understand both its
+          potential benefits and its limitations.</p>
+
+          <h2 class="subhead">My current research</h2>
+
+          <p>With this growing passion for plant biotechnology and genome editing, I continued my
+          academic journey at the University of Maryland, where I am pursuing my doctoral research
+          in Prof. Yiping Qi's laboratory, which focuses on developing and advancing plant
+          genome-editing technologies.</p>
+
+          <p>My current research explores how morphogenic genes can be leveraged to overcome one of
+          the major bottlenecks in plant biotechnology: the difficulty of regenerating whole plants
+          from genetically modified cells. I am particularly interested in identifying novel
+          morphogenic regulators and investigating how their individual and combinatorial expression
+          can enhance plant regeneration in transformation-recalcitrant crops such as sorghum.</p>
+
+          <p>Through my research, I hope to bridge fundamental plant biology and agricultural
+          biotechnology, contributing to the development of more efficient and broadly applicable
+          tools for crop improvement.</p>
+
+          <h2 class="subhead">Hobbies</h2>
+
+          <p>Outside the lab, you can usually find me in a cycling studio or a barre class at UMD!
+          I’ve recently developed a love for both and have made them part of my weekday routine.
+          Luckily, the fitness studio is right next to the Plant Sciences Building, so it’s easy to
+          squeeze in a workout after spending hours in the lab.</p>
+
+          <p>I’m also passionate about photography and have recently fallen in love with film
+          photography, and one of my goals for next year is to learn how to develop my own film!</p>
+
+          <figure class="pfig">
+            <img src="assets/film-photography.jpg" alt="Film photograph of Jirapa Jaikham reflected in a window, holding a camera, with a street scene behind">
+            <figcaption>One of my film photographs, taken around campus.</figcaption>
+          </figure>
+
+          <p>I also enjoy painting, listening to music, and growing my vinyl record collection!</p>
+
         </div>
 
         <aside>
@@ -563,6 +671,19 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
               <div class="tl-meta">Aug 2018 – Mar 2022 · GPA 3.69 · First-Class Honors</div>
             </li>
           </ul>
+
+          <h4 style="margin-top:38px">Fellowships &amp; awards</h4>
+          <ul class="awards">
+            <li><span>John L. Arend Excellence in Horticulture Award<br><span class="sub">Michigan State University</span></span><span class="yr">2025</span></li>
+            <li><span>Victor Ray Gardner Scholarship<br><span class="sub">Michigan State University</span></span><span class="yr">2025</span></li>
+            <li><span>Graduate Office Fellowship<br><span class="sub">Michigan State University</span></span><span class="yr">2023</span></li>
+            <li><span>Academic Excellence Award · First-Class Honors<br><span class="sub">Chiang Mai University</span></span><span class="yr">2021–22</span></li>
+          </ul>
+
+          <figure class="pfig" style="margin-top:34px">
+            <img src="assets/msu-graduation.jpg" alt="Jirapa Jaikham in cap and gown holding flowers at the Michigan State University commencement ceremony">
+            <figcaption>Graduation ceremony at Michigan State University.</figcaption>
+          </figure>
         </aside>
       </div>
 
@@ -580,10 +701,9 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
     <div class="wrap">
       <span class="snum">02 / Research</span>
       <h1>Research</h1>
-      <p class="pintro">Gene editing in crops is held back less by the editing than by what
-      happens next. Getting a whole plant back from an edited cell is still the step that fails
-      most often. I treat that step as something you can screen and measure, rather than something
-      you keep adjusting by trial and error.</p>
+      <p class="pintro">My research focuses on using morphogenic genes to improve plant
+      regeneration, so that genome editing can be applied to crops that are currently difficult to
+      transform.</p>
     </div>
   </div>
   <div class="pbody">
@@ -602,114 +722,128 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 
       <article class="rcard feature">
         <span class="rtag tag-now">Current · Doctoral research</span>
-        <h3>Combinatorial morphogen activation for regeneration in sorghum</h3>
+        <div class="rtitle">Promoting genome editing in sorghum with morphogenic gene activation
+        and overexpression libraries</div>
         <div class="rmeta">University of Maryland · Qi Lab · 2026 – present</div>
         <div class="prose">
-          <p>Morphogenic genes such as <em>Baby boom</em> (BBM), <em>Wuschel</em> (WUS) and the
-          GRF–GIF chimeras each improve regeneration in some species and genotypes, but none of them
-          works everywhere. My idea is that activating two morphogens together can do something
-          neither gene does on its own, and that the useful pairs can be found by screening instead
-          of guessed one at a time.</p>
-          <p>The work builds on an earlier CRISPR activation screen in rice, which found ten
-          morphogenic gene candidates that improved regeneration across replicates. What that screen
-          showed is that you can find regeneration enhancers this way without knowing in advance
-          what role those genes play in development. I am now applying the same idea to
-          <strong>sorghum</strong>, which is much harder to regenerate, and setting it up so the
-          same approach can be reused in other difficult monocots.</p>
+          <p>Clustered Regularly Interspaced Short Palindromic Repeats (CRISPR) is a gene-editing
+          technology that is frequently employed as a genetic engineering instrument in plant
+          research. This is due to the fact that it allows for the rapid and precise modification of
+          target genes, in contrast to the conventional breeding approach. Nevertheless, the
+          application of genome editing is restricted in certain plant species and genotypes due to
+          low transformation and regeneration efficiencies. Consequently, the likelihood of
+          obtaining the edited plants is minimal.</p>
+          <p>In certain plant varieties, morphogenic genes (MGs) have been reported to improve the
+          efficiency of plant regeneration. It has been reported that MGs, including <em>BABY
+          BOOM</em> (<em>BBM</em>), <em>WUSCHEL</em> (<em>WUS</em>), and <em>GRF-GIF</em>, have the
+          potential to enhance somatic embryogenesis and regeneration in various plant species. The
+          primary objective of my research is to enhance the efficiency of transformation by
+          utilizing morphogenic genes to enhance plant regeneration.</p>
         </div>
-        <div class="aims">
-          <div class="aim">
-            <h5>Aim 1 · Build the library</h5>
-            <p>I am assembling the ten genes validated in rice into a library covering all
-            <strong>45 possible pairs</strong>, using CRISPRa to activate each target site.
-            Constructs are built by semi-pooled Golden Gate assembly into a shared backbone, and
-            every pair carries its own barcode.</p>
-            <p>Losing representation in the library is the main technical risk, so I run NGS quality
-            checks at every transfer: after assembly, after transformation into <em>E. coli</em>,
-            and after transfer into <em>Agrobacterium</em>.</p>
-          </div>
-          <div class="aim">
-            <h5>Aim 2 · Screen and identify</h5>
-            <p>Pooling turns 45 separate experiments into one. I transform immature embryos of the
-            sorghum cultivar <strong>BTx623</strong> with the mixed library, select on a hormone-free
-            protocol, and identify each plant I recover by sequencing its barcode.</p>
-            <p>Pairs that regenerate well end up enriched among those plants, and pairs that do not
-            simply drop out. I also score the phenotypes for every event: callus proliferation, how
-            often and how quickly shoots start, shoots per callus, and any developmental
-            abnormalities.</p>
-          </div>
-        </div>
-      </article>
 
-      <article class="rcard">
-        <span class="rtag tag-next">Next</span>
-        <h3>Editing and regeneration, at the same time</h3>
-        <div class="prose">
-          <p>Once I know which pairs work best and have tested them across sorghum genotypes, I
-          want to combine them with targeted editing using a <strong>CRISPR-Combo</strong> approach.
-          That would edit the target gene and activate the morphogen pair at the same time, so the
-          plants that grow back are also the ones carrying the edit. If it works, it shortens the
-          route from construct to edited plant in the species where that route is longest today.</p>
+        <div class="projcard">
+          <h4>Project I</h4>
+          <h5>Morphogenic gene activation with sgRNA library in sorghum</h5>
+          <div class="prose" style="font-size:.945rem">
+            <p>This project aims to develop an activation library for selected MGs in sorghum and
+            identify the morphogenic genes that show high efficiency in sorghum regeneration. The
+            potential outcomes are being able to develop a morphogenic gene activation library in
+            sorghum, identifying top morphogenic genes (potentially 3–4 MGs) that could improve
+            sorghum regeneration, and observing the phenotype of transgenic sorghum.</p>
+          </div>
+        </div>
+
+        <div class="projcard">
+          <h4>Project II</h4>
+          <h5>Identification of morphogen combinations enhancing regeneration and promoting
+          genotype-independent regeneration in sorghum</h5>
+          <div class="prose" style="font-size:.945rem">
+            <p>This project aims to develop a dual morphogen overexpression library, putting two MGs
+            together for expression, then to transform the overexpression library into sorghum.
+            After that, I will investigate which combination could provide high plant regeneration
+            efficiency and observe the phenotype of transgenic sorghum.</p>
+          </div>
         </div>
       </article>
 
       <h4 style="margin-top:54px">Previous research</h4>
-      <div class="twocol">
+      <div class="prevlist">
         <article class="rcard">
           <span class="rtag tag-prev">M.S. · Michigan State</span>
-          <h3>Chilling and bud break in blueberry</h3>
-          <div class="rmeta">Comparative transcriptomics · Song Lab</div>
+          <div class="prevtitle">Comparative transcriptomics analysis of blueberry floral buds
+          during chilling accumulation and bud break uncovers chilling-induced flowering
+          mechanism</div>
           <div class="prose" style="font-size:.945rem">
-            <p>I looked at how gene expression changed across five chilling-accumulation phases
-            in 'Aurora' blueberry floral buds. The results give a first picture of how chilling
-            triggers flowering, and a starting point for similar work in other woody plants.</p>
+            <p>Chilling accumulation during the winter is necessary for the development of floral
+            buds in woody plant crops. Subsequently, they can flower as expected. In order to
+            investigate the pathway involved in chilling accumulation and bud breaking, I
+            investigated the changes in gene expression across five chilling-accumulation periods in
+            'Aurora' blueberry floral buds using a transcriptomic approach.</p>
           </div>
         </article>
+
         <article class="rcard">
           <span class="rtag tag-prev">M.S. · Michigan State</span>
-          <h3>TFL1 and FD in the flowering pathway</h3>
-          <div class="rmeta">Transcriptomic + phenotypic analysis · Song Lab</div>
+          <div class="prevtitle">Integrative analysis of transcriptomic and phenotypic changes in
+          the overexpression of <em>TFL1</em> and <em>FD</em> genes in blueberry
+          (<em>Vaccinium corymbosum</em>) 'Aurora'</div>
           <div class="prose" style="font-size:.945rem">
-            <p>I studied the transcriptomes of blueberry lines that constitutively express
-            <em>VcTFL1</em> and <em>VcFD</em>, then compared the transgenic lines with non-transgenic
-            ones on flowering time, plant height, chlorophyll content, bud and flower formation,
-            shoot length and number, overall architecture, and fruit.</p>
+            <p>In agriculture, the timing of flowering is crucial, as flowers have the potential to
+            transform into fruits. The quality and quantity of the produce are contingent upon the
+            appropriate flowering period. In the flowering pathway, there are two primary genes:
+            <em>FT</em> (<em>FLOWERING LOCUS T</em>) is the flower regulator that activates
+            flowering, and <em>TFL1</em> (<em>TERMINAL FLOWER 1</em>) is the negative regulator that
+            inhibits flowering.</p>
+            <p>The two genes have been investigated in numerous crop species, but they have not been
+            examined in woody plants, particularly the impact of these two genes on agricultural
+            traits. I investigated the function of these two genes in the 'Aurora' blueberry, a
+            woody crop, and investigated the alteration in gene expression through the use of a
+            transcriptomic approach, along with the phenotype changes that are related to
+            agriculture, such as the size and number of flowers and fruits, the height of the plant,
+            and the architecture of the plant.</p>
           </div>
         </article>
+
         <article class="rcard">
           <span class="rtag tag-prev">Industry collaboration</span>
-          <h3>Micropropagation of <em>Echinacea purpurea</em></h3>
-          <div class="rmeta">With Amway Corporation · 2024 – 2025</div>
+          <div class="prevtitle">Micropropagation of <em>Echinacea purpurea</em></div>
           <div class="prose" style="font-size:.945rem">
-            <p>I propagated six elite coneflower clones toward a target of 3,000 tissue culture
-            plants, working on regeneration, proliferation, and rooting so the protocol would hold
-            up at scale. It taught me a lot about the difference between a protocol that works once
-            and one that works every time.</p>
+            <p>I collaborated with the Amway company to propagate six elite coneflower clones toward
+            the target of 3,000 tissue culture plants (500 plants per clone). I performed
+            regeneration, proliferation, and rooting techniques to optimize large-scale
+            micropropagation.</p>
           </div>
         </article>
+
         <article class="rcard">
           <span class="rtag tag-prev">Michigan State</span>
-          <h3>Genetic transformation of <em>Echinacea</em></h3>
-          <div class="rmeta">Agrobacterium-mediated transformation · 2025</div>
+          <div class="prevtitle">Genetic transformation of <em>Echinacea purpurea</em></div>
           <div class="prose" style="font-size:.945rem">
-            <p>I used <em>Agrobacterium tumefaciens</em> mediated transformation with the binary
-            vectors <em>VcFT</em> and pBI121, and ran dose response experiments to improve both
-            transformation efficiency and regeneration.</p>
+            <p>Following the successful completion of coneflower micropropagation, I applied binary
+            vectors (<em>VcFT</em> and pBI121) for <em>Agrobacterium tumefaciens</em>-mediated
+            transformation and conducted dose-response optimization experiments to improve
+            transformation efficiency and plant regeneration.</p>
           </div>
         </article>
-      </div>
 
-      <article class="rcard" style="margin-top:22px">
-        <span class="rtag tag-prev">Undergraduate · Chiang Mai University</span>
-        <h3>Cytogenetics and taxonomy of Thai amphibians</h3>
-        <div class="rmeta">Advisor: Dr. Issara Patawang · 2021 – 2022</div>
-        <div class="prose" style="font-size:.945rem">
-          <p>I worked out the karyotypes of <em>Hylarana erythraea</em> and <em>Kaloula
-          mediolineata</em>, describing diploid chromosome number, shape, and size. I also analyzed
-          hematological data such as blood cell counts and red blood cell dimensions, which can be
-          used for taxonomy and for comparing species.</p>
-        </div>
-      </article>
+        <article class="rcard">
+          <span class="rtag tag-prev">Undergraduate · Chiang Mai University</span>
+          <div class="prevtitle">Cytogenetic and some hematological studies of common green frog
+          [<em>Hylarana erythraea</em> (Schlegel, 1837)] and median-striped bullfrog
+          [<em>Kaloula mediolineata</em> Smith, 1917]</div>
+          <div class="prose" style="font-size:.945rem">
+            <p>I diagnosed the karyotypes of <em>Hylarana erythraea</em> and <em>Kaloula
+            mediolineata</em> and investigated diploid chromosome numbers, shapes, and sizes. I also
+            analyzed hematological data, including blood cell counts and red blood cell sizes, for
+            taxonomy and evolutionary insights. I gained laboratory skills in microscopy and
+            chromosome-staining techniques in animal cells.</p>
+          </div>
+          <a class="doi" href="assets/Jaikham_cytogenetics_abstract.pdf" target="_blank" rel="noopener">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Read the abstract (PDF)
+          </a>
+        </article>
+      </div>
 
       <div class="skills">
         <div>
@@ -812,6 +946,11 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
       </ol>
 
       <h4 style="margin-top:58px">Conference presentations and participation</h4>
+
+      <figure class="pfig narrow" style="margin-top:0">
+        <img src="assets/ashs-2025.jpg" alt="Jirapa Jaikham at the ASHS 2025 Annual Conference beside large gold ASHS balloons">
+        <figcaption>At the ASHS 2025 Annual Conference in New Orleans, Louisiana.</figcaption>
+      </figure>
 
       <!-- ADDING A CONFERENCE ENTRY ..........................................
            Copy the block below, paste it inside <ul class="conflist">, and swap
@@ -1035,8 +1174,10 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
     <div class="wrap">
       <span class="snum">06 / Contact</span>
       <h1>Get in touch</h1>
-      <p class="pintro">I am happy to hear from people working on regeneration, gene editing, or
-      crop transformation, and from students who are curious about plant science.</p>
+      <p class="pintro">I'm always happy to connect, whether it's about plant science, research
+      collaborations, graduate school, or life beyond academia. If you're thinking about pursuing a
+      master's degree or PhD and would like some advice, or are simply curious about what graduate
+      student life is like, I'd be happy to share my experiences.</p>
     </div>
   </div>
   <div class="pbody">
