@@ -24,13 +24,14 @@
   --accent-pale:#f6ece3;
   --serif:'Newsreader',Georgia,'Times New Roman',serif;
   --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  --maxw:1120px;
+  --maxw:1180px;
   --navh:66px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{font-size:18.5px}
 body{
   font-family:var(--sans);background:var(--paper);color:var(--ink);
-  font-size:16.5px;line-height:1.72;-webkit-font-smoothing:antialiased;font-weight:350;
+  font-size:1rem;line-height:1.72;-webkit-font-smoothing:antialiased;font-weight:350;
 }
 img{max-width:100%;display:block}
 a{color:var(--green);text-decoration:none}
@@ -65,6 +66,24 @@ header.solid{
 }
 .navlinks a:hover{color:var(--green-deep);background:var(--green-pale);text-decoration:none}
 .navlinks a.on{border-color:var(--ink);color:var(--ink);background:transparent;font-weight:600}
+.navlinks li{position:relative}
+.has-sub>a::after{content:"\25BE";margin-left:6px;font-size:.78em;opacity:.65}
+.sub{
+  display:none;position:absolute;top:100%;left:0;min-width:215px;z-index:10;
+  list-style:none;padding:7px;margin-top:2px;
+  background:var(--paper);border:1px solid var(--line);border-radius:7px;
+  box-shadow:0 16px 34px -14px rgba(22,38,30,.4);
+}
+.has-sub:hover .sub,.has-sub:focus-within .sub{display:block}
+.sub a{
+  display:block;white-space:nowrap;text-transform:none;letter-spacing:.01em;
+  font-size:.85rem;font-weight:450;padding:9px 12px;color:var(--ink-soft);
+}
+.sub a:hover{background:var(--green-pale);color:var(--green-deep)}
+.sub a.on{border-color:transparent;background:var(--green-pale);color:var(--green-deep)}
+body.on-home header:not(.solid) .sub a{color:var(--ink-soft)}
+body.on-home header:not(.solid) .sub a:hover,
+body.on-home header:not(.solid) .sub a.on{color:var(--green-deep)}
 .cvbtn{
   background:var(--green-deep)!important;color:#fff!important;border-color:var(--green-deep)!important;
   margin-left:8px;font-weight:600!important;
@@ -329,6 +348,7 @@ h4{font-size:.74rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mu
   font-family:var(--serif);font-size:1.16rem;font-weight:600;line-height:1.4;
   color:var(--ink);margin-bottom:12px;
 }
+.narrowcol{max-width:760px}
 .pfig{margin:30px 0}
 .pfig img{
   width:100%;border-radius:9px;
@@ -372,6 +392,14 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
   .cvbtn,body.on-home header:not(.solid) .cvbtn{
     margin:10px 0 0;justify-content:center;text-align:center;
     background:var(--green-deep)!important;color:#fff!important;border-color:var(--green-deep)!important;
+  }
+  .has-sub>a::after{display:none}
+  .sub{
+    display:block;position:static;border:none;box-shadow:none;background:none;
+    padding:0 0 0 14px;margin:0 0 4px;min-width:0;
+  }
+  .sub a,body.on-home header:not(.solid) .sub a{
+    font-size:.82rem;padding:10px 12px;color:var(--muted);text-transform:none;
   }
 }
 @media(max-width:700px){
@@ -418,8 +446,20 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
     <button class="menubtn" id="menubtn" aria-label="Toggle menu" aria-expanded="false">Menu</button>
     <ul class="navlinks" id="navlinks">
       <li><a href="#home" data-view="home">Home</a></li>
-      <li><a href="#about" data-view="about">About</a></li>
-      <li><a href="#research" data-view="research">Research</a></li>
+      <li class="has-sub">
+        <a href="#about" data-view="about">About</a>
+        <ul class="sub">
+          <li><a href="#about" data-view="about">About me</a></li>
+          <li><a href="#hobbies" data-view="hobbies">Hobbies</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href="#research" data-view="research">Research</a>
+        <ul class="sub">
+          <li><a href="#research" data-view="research">Current research</a></li>
+          <li><a href="#previous" data-view="previous">Previous research</a></li>
+        </ul>
+      </li>
       <li><a href="#publications" data-view="publications">Publications</a></li>
       <li><a href="#teaching" data-view="teaching">Teaching</a></li>
       <li><a href="#community" data-view="community">Community</a></li>
@@ -443,17 +483,15 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
           <h1>Jirapa Jaikham</h1>
           <div class="hero-role">Ph.D. Student in Plant Science</div>
           <div class="hero-inst">University of Maryland, College Park</div>
-          <p class="hero-tag">Recalling the photosynthesis mechanism and the molecular network in
-          plants has been something I’ve enjoyed studying in plant biology since my undergraduate
-          days. While completing my master’s degree, I learned about gene editing techniques that
-          allow us to modify the genome of plants in order to incorporate desired qualities. While
-          it’s understandable that some worry these technologies could lead to the extinction of
-          plant species, or even imagine we might turn into aliens if we consume those edited plants
-          (like what you see in the movies), scientists have shown that they are really quite useful
-          for breeding plants that will ensure our continued food security in the future!</p>
+          <p class="hero-tag">Photosynthesis and the molecular networks inside plants have
+          fascinated me since my undergraduate days. During my master’s I learned about gene
+          editing, which lets us build desired qualities into a plant’s genome. People sometimes
+          picture us turning into aliens if we eat edited plants, but these tools are already
+          helping breed the crops that will keep us fed!</p>
           <div class="hero-btns">
             <a href="#research" class="btn btn-light">See my research</a>
             <a href="assets/Jirapa_Jaikham_CV.pdf" class="btn btn-outline" target="_blank" rel="noopener">Download CV</a>
+            <a href="https://qilab.weebly.com" class="btn btn-outline" target="_blank" rel="noopener">The Qi Lab ↗</a>
           </div>
         </div>
       </div>
@@ -482,7 +520,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
         <div class="facts">
           <div class="fact">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            <div><div class="fact-l">Advisor</div><div class="fact-v">Prof. Yiping Qi, Department of Plant Science and Landscape Architecture</div></div>
+            <div><div class="fact-l">Lab</div><div class="fact-v">Prof. Yiping Qi, <a href="https://qilab.weebly.com" target="_blank" rel="noopener">The Qi Lab</a> · Department of Plant Science and Landscape Architecture</div></div>
           </div>
           <div class="fact">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -511,34 +549,46 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
           <p>How I got from a biology degree in Chiang Mai to a gene editing lab in Maryland, plus my education and awards.</p>
           <span class="navcard-go">Read more →</span>
         </a>
+        <a class="navcard" href="#hobbies">
+          <div class="navcard-n">02 / Hobbies</div>
+          <h3>Hobbies</h3>
+          <p>What I get up to outside the lab: cycling and barre, film photography, painting, and records.</p>
+          <span class="navcard-go">Read more →</span>
+        </a>
         <a class="navcard" href="#research">
-          <div class="navcard-n">02 / Research</div>
-          <h3>Research</h3>
-          <p>My current work on morphogen pairs in sorghum, and earlier projects on blueberry flowering and plant micropropagation.</p>
+          <div class="navcard-n">03 / Research</div>
+          <h3>Current research</h3>
+          <p>My doctoral work on morphogenic gene activation and overexpression libraries in sorghum.</p>
+          <span class="navcard-go">Read more →</span>
+        </a>
+        <a class="navcard" href="#previous">
+          <div class="navcard-n">04 / Previous</div>
+          <h3>Previous research</h3>
+          <p>Blueberry flowering genetics, <em>Echinacea</em> micropropagation and transformation, and frog cytogenetics.</p>
           <span class="navcard-go">Read more →</span>
         </a>
         <a class="navcard" href="#publications">
-          <div class="navcard-n">03 / Publications</div>
+          <div class="navcard-n">05 / Publications</div>
           <h3>Publications</h3>
           <p>Journal articles, conference posters, and talks in plant genetics and flowering biology.</p>
           <span class="navcard-go">Read more →</span>
         </a>
         <a class="navcard" href="#teaching">
-          <div class="navcard-n">04 / Teaching</div>
+          <div class="navcard-n">06 / Teaching</div>
           <h3>Teaching</h3>
           <p>How I teach and mentor, what I did as a teaching assistant, and why I keep asking students "why".</p>
           <span class="navcard-go">Read more →</span>
         </a>
         <a class="navcard" href="#community">
-          <div class="navcard-n">05 / Community</div>
+          <div class="navcard-n">07 / Community</div>
           <h3>Community</h3>
           <p>Graduate student associations, symposium organizing, and public outreach at two universities.</p>
           <span class="navcard-go">Read more →</span>
         </a>
         <a class="navcard" href="#contact">
-          <div class="navcard-n">06 / Contact</div>
+          <div class="navcard-n">08 / Contact</div>
           <h3>Contact</h3>
-          <p>Email, phone, LinkedIn, and a copy of my full CV to download.</p>
+          <p>Email, LinkedIn, and a copy of my full CV to download.</p>
           <span class="navcard-go">Read more →</span>
         </a>
       </div>
@@ -628,23 +678,6 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
           biotechnology, contributing to the development of more efficient and broadly applicable
           tools for crop improvement.</p>
 
-          <h2 class="subhead">Hobbies</h2>
-
-          <p>Outside the lab, you can usually find me in a cycling studio or a barre class at UMD!
-          I’ve recently developed a love for both and have made them part of my weekday routine.
-          Luckily, the fitness studio is right next to the Plant Sciences Building, so it’s easy to
-          squeeze in a workout after spending hours in the lab.</p>
-
-          <p>I’m also passionate about photography and have recently fallen in love with film
-          photography, and one of my goals for next year is to learn how to develop my own film!</p>
-
-          <figure class="pfig">
-            <img src="assets/film-photography.jpg" alt="Film photograph of Jirapa Jaikham reflected in a window, holding a camera, with a street scene behind">
-            <figcaption>One of my film photographs, taken around campus.</figcaption>
-          </figure>
-
-          <p>I also enjoy painting, listening to music, and growing my vinyl record collection!</p>
-
         </div>
 
         <aside>
@@ -689,6 +722,46 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 
       <div class="pagenav">
         <a href="#home">← Home</a>
+        <a href="#hobbies">Next: Hobbies →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== HOBBIES ==================== -->
+<div class="view" id="view-hobbies">
+  <div class="phead">
+    <div class="wrap">
+      <span class="snum">02 / Hobbies</span>
+      <h1>Outside the lab</h1>
+      <p class="pintro">Cycling and barre classes, film photography, painting, and a growing stack
+      of vinyl records.</p>
+    </div>
+  </div>
+  <div class="pbody">
+    <div class="wrap">
+      <div class="narrowcol">
+        <div class="prose">
+          <p>Outside the lab, you can usually find me in a cycling studio or a barre class at UMD!
+          I’ve recently developed a love for both and have made them part of my weekday routine.
+          Luckily, the fitness studio is right next to the Plant Sciences Building, so it’s easy to
+          squeeze in a workout after spending hours in the lab.</p>
+
+          <p>I’m also passionate about photography and have recently fallen in love with film
+          photography, and one of my goals for next year is to learn how to develop my own film!</p>
+
+          <figure class="pfig">
+            <img src="assets/film-photography.jpg" alt="Film photograph of Jirapa Jaikham reflected in a window, holding a camera, with a street scene behind">
+            <figcaption>One of my film photographs, taken around campus.</figcaption>
+          </figure>
+
+          <p>I also enjoy painting, listening to music, and growing my vinyl record collection!</p>
+        </div>
+      </div>
+
+      <div class="pagenav">
+        <a href="#about">← About me</a>
         <a href="#research">Next: Research →</a>
       </div>
     </div>
@@ -699,8 +772,8 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 <div class="view" id="view-research">
   <div class="phead">
     <div class="wrap">
-      <span class="snum">02 / Research</span>
-      <h1>Research</h1>
+      <span class="snum">03 / Research</span>
+      <h1>Current research</h1>
       <p class="pintro">My research focuses on using morphogenic genes to improve plant
       regeneration, so that genome editing can be applied to crops that are currently difficult to
       transform.</p>
@@ -766,7 +839,51 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
         </div>
       </article>
 
-      <h4 style="margin-top:54px">Previous research</h4>
+      <div class="skills">
+        <div>
+          <h4>Bioinformatics &amp; programming</h4>
+          <ul>
+            <li>Transcriptome analysis (RNA-Seq)</li>
+            <li>Differential expression analysis</li>
+            <li>R programming</li>
+            <li>Linux command line</li>
+            <li>Gene network visualization in Cytoscape</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Molecular &amp; biotechnological techniques</h4>
+          <ul>
+            <li>RNA and DNA extraction, PCR, gel electrophoresis</li>
+            <li>Plant tissue culture, seed surface sterilization, micropropagation</li>
+            <li><em>Agrobacterium</em>-mediated transformation</li>
+            <li>Plasmid isolation and <em>E. coli</em> transformation</li>
+            <li>Genetic transformation and regeneration of transgenic plants</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pagenav">
+        <a href="#hobbies">← Hobbies</a>
+        <a href="#previous">Next: Previous research →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== PREVIOUS RESEARCH ==================== -->
+<div class="view" id="view-previous">
+  <div class="phead">
+    <div class="wrap">
+      <span class="snum">04 / Previous research</span>
+      <h1>Previous research</h1>
+      <p class="pintro">Projects from my master’s at Michigan State and my undergraduate degree at
+      Chiang Mai University, spanning blueberry flowering genetics, plant tissue culture, and
+      cytogenetics.</p>
+    </div>
+  </div>
+  <div class="pbody">
+    <div class="wrap">
       <div class="prevlist">
         <article class="rcard">
           <span class="rtag tag-prev">M.S. · Michigan State</span>
@@ -845,31 +962,8 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
         </article>
       </div>
 
-      <div class="skills">
-        <div>
-          <h4>Bioinformatics &amp; programming</h4>
-          <ul>
-            <li>Transcriptome analysis (RNA-Seq)</li>
-            <li>Differential expression analysis</li>
-            <li>R programming</li>
-            <li>Linux command line</li>
-            <li>Gene network visualization in Cytoscape</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Molecular &amp; biotechnological techniques</h4>
-          <ul>
-            <li>RNA and DNA extraction, PCR, gel electrophoresis</li>
-            <li>Plant tissue culture, seed surface sterilization, micropropagation</li>
-            <li><em>Agrobacterium</em>-mediated transformation</li>
-            <li>Plasmid isolation and <em>E. coli</em> transformation</li>
-            <li>Genetic transformation and regeneration of transgenic plants</li>
-          </ul>
-        </div>
-      </div>
-
       <div class="pagenav">
-        <a href="#about">← About</a>
+        <a href="#research">← Current research</a>
         <a href="#publications">Next: Publications →</a>
       </div>
     </div>
@@ -880,7 +974,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 <div class="view" id="view-publications">
   <div class="phead">
     <div class="wrap">
-      <span class="snum">03 / Publications</span>
+      <span class="snum">05 / Publications</span>
       <h1>Publications &amp; presentations</h1>
       <p class="pintro">Journal articles, conference posters, and invited talks in plant genetics,
       flowering biology, and plant biotechnology.</p>
@@ -1045,7 +1139,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 <div class="view" id="view-teaching">
   <div class="phead">
     <div class="wrap">
-      <span class="snum">04 / Teaching</span>
+      <span class="snum">06 / Teaching</span>
       <h1>Teaching and mentoring</h1>
     </div>
   </div>
@@ -1116,7 +1210,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 <div class="view" id="view-community">
   <div class="phead">
     <div class="wrap">
-      <span class="snum">05 / Community</span>
+      <span class="snum">07 / Community</span>
       <h1>Community and service</h1>
       <p class="pintro">A lot of what makes a department work happens outside the lab. These are
       the roles I have taken on at Maryland and at Michigan State, along with the outreach I have
@@ -1172,7 +1266,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 <div class="view" id="view-contact">
   <div class="phead">
     <div class="wrap">
-      <span class="snum">06 / Contact</span>
+      <span class="snum">08 / Contact</span>
       <h1>Get in touch</h1>
       <p class="pintro">I'm always happy to connect, whether it's about plant science, research
       collaborations, graduate school, or life beyond academia. If you're thinking about pursuing a
@@ -1188,10 +1282,6 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
             <li>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               <div><div class="clabel">Email</div><div class="cval"><a href="mailto:jjaikham@umd.edu">jjaikham@umd.edu</a></div></div>
-            </li>
-            <li>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <div><div class="clabel">Phone</div><div class="cval"><a href="tel:+15173487604">+1 (517) 348-7604</a></div></div>
             </li>
             <li>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
@@ -1236,11 +1326,13 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 
 <script>
 (function(){
-  var VIEWS = ['home','about','research','publications','teaching','community','contact'];
+  var VIEWS = ['home','about','hobbies','research','previous','publications','teaching','community','contact'];
   var TITLES = {
     home:'Jirapa Jaikham — Plant Scientist',
     about:'About — Jirapa Jaikham',
+    hobbies:'Hobbies — Jirapa Jaikham',
     research:'Research — Jirapa Jaikham',
+    previous:'Previous research — Jirapa Jaikham',
     publications:'Publications — Jirapa Jaikham',
     teaching:'Teaching & Mentoring — Jirapa Jaikham',
     community:'Community & Service — Jirapa Jaikham',
@@ -1252,7 +1344,8 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 
   function syncHeader(){
     var onHome = document.body.classList.contains('on-home');
-    hdr.classList.toggle('solid', !onHome || window.scrollY > 40);
+    var menuOpen = links.classList.contains('open');
+    hdr.classList.toggle('solid', menuOpen || !onHome || window.scrollY > 40);
   }
 
   function show(name){
@@ -1261,9 +1354,12 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
       var el = document.getElementById('view-'+v);
       if(el) el.classList.toggle('active', v === name);
     });
+    var PARENT = {about:'about', hobbies:'about', research:'research', previous:'research'};
     var navs = links.querySelectorAll('a[data-view]');
     for(var i=0;i<navs.length;i++){
-      navs[i].classList.toggle('on', navs[i].getAttribute('data-view') === name);
+      var v = navs[i].getAttribute('data-view');
+      var inSub = navs[i].parentNode.parentNode.classList.contains('sub');
+      navs[i].classList.toggle('on', inSub ? v === name : v === (PARENT[name] || name));
     }
     document.body.classList.toggle('on-home', name === 'home');
     document.title = TITLES[name] || TITLES.home;
@@ -1281,11 +1377,13 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
     links.classList.remove('open');
     btn.setAttribute('aria-expanded','false');
     btn.textContent = 'Menu';
+    syncHeader();
   }
   btn.addEventListener('click', function(){
     var open = links.classList.toggle('open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.textContent = open ? 'Close' : 'Menu';
+    syncHeader();
   });
   links.addEventListener('click', function(e){
     if(e.target.tagName === 'A') closeMenu();
